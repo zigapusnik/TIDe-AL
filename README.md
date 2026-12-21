@@ -39,7 +39,7 @@ weights = torch.load("results/results_run_4/model_state.pkl",
 model.load_state_dict(weights)
 model.eval()
 
-with torch.inference_mode():
+with torch.no_grad():
     for i in range(1, 11):
         name = f"Corynebacterium_glutamicum-{i}"
         df = readTimeSeriesFile(data_dir / f"{name}_dream4_timeseries.tsv")
