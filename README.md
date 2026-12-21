@@ -21,28 +21,28 @@ pip install torch numpy pandas scikit-learn
 Save the following as `predict.py` in the repository root and run `python predict.py`. It loads the Run 4 weights and saves one 64 × 64 score matrix per network in `predictions/`.
 
 ```python
-from pathlib import Path
-
+import os
 import pandas as pd
 import torch
 
 from TIDe_AL.model import TIDeAL
 from train_model_augment import readTimeSeriesFile
 
-data_dir = Path("data_test/Corynebacterium_glutamicum_subnetworks_64")
-output_dir = Path("predictions")
-output_dir.mkdir(exist_ok=True)
+data_dir = os.path.join("data_test", "Corynebacterium_glutamicum_subnetworks_64")
+model_path = os.path.join("results", "results_run_4", "model_state.pkl")
+output_dir = "predictions"
+os.makedirs(output_dir, exist_ok=True)
 
 model = TIDeAL(features_per_gene=64)
-weights = torch.load("results/results_run_4/model_state.pkl",
-                     map_location="cpu", weights_only=True)
+weights = torch.load(model_path, map_location="cpu", weights_only=True)
 model.load_state_dict(weights)
 model.eval()
 
 with torch.no_grad():
     for i in range(1, 11):
         name = f"Corynebacterium_glutamicum-{i}"
-        df = readTimeSeriesFile(data_dir / f"{name}_dream4_timeseries.tsv")
+        file_path = os.path.join(data_dir, f"{name}_dream4_timeseries.tsv")
+        df = readTimeSeriesFile(file_path) 
         expression = df.drop(columns="Time")
         genes = expression.columns
 
@@ -51,7 +51,7 @@ with torch.no_grad():
         scores, _ = model(x.reshape(1, 10, 48, 64))
 
         network = pd.DataFrame(scores[0].numpy(), index=genes, columns=genes)
-        path = output_dir / f"{name}_scores.tsv"
+        path = os.path.join(output_dir, f"{name}_scores.tsv")
         network.to_csv(path, sep="\t", index_label="Regulator")
         print(f"Saved {path}")
 ```
