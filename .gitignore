@@ -15,3 +15,14 @@
 # Training scripts
 !/train_model.py
 !/train_model_augment.py
+
+# Pretrained model (Run 4)
+!/results/
+!/results/results_run_4/
+!/results/results_run_4/model_state.pkl
+
+# Corynebacterium glutamicum test dataset
+!/data_test/
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/*_dream4_timeseries.tsv
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/*_goldstandard_signed.tsv
