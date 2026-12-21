@@ -15,7 +15,7 @@ The example runs on CPU and was tested with Python 3.12 and PyTorch 2.6.
 ```bash
 git clone https://github.com/zigapusnik/TIDe-AL.git
 cd TIDe-AL
-python -m pip install torch numpy pandas scikit-learn
+pip install torch numpy pandas scikit-learn
 ```
 
 Save the following as `predict.py` in the repository root and run `python predict.py`. It loads the Run 4 weights and saves one 64 × 64 score matrix per network in `predictions/`.
