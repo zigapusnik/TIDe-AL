@@ -24,5 +24,11 @@
 # Corynebacterium glutamicum test dataset
 !/data_test/
 !/data_test/Corynebacterium_glutamicum_subnetworks_64/
-!/data_test/Corynebacterium_glutamicum_subnetworks_64/*_dream4_timeseries.tsv
-!/data_test/Corynebacterium_glutamicum_subnetworks_64/*_goldstandard_signed.tsv
+
+# Time series
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/Corynebacterium_glutamicum-[1-9]_dream4_timeseries.tsv
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/Corynebacterium_glutamicum-10_dream4_timeseries.tsv
+
+# Gold standards
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/Corynebacterium_glutamicum-[1-9]_goldstandard_signed.tsv
+!/data_test/Corynebacterium_glutamicum_subnetworks_64/Corynebacterium_glutamicum-10_goldstandard_signed.tsv
