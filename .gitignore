@@ -1,0 +1,17 @@
+# Ignore everything by default
+*
+
+# Repository files
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+
+# TIDe-AL architecture
+!/TIDe_AL/
+!/TIDe_AL/__init__.py
+!/TIDe_AL/model.py
+
+# Training scripts
+!/train_model.py
+!/train_model_augment.py
