@@ -21,6 +21,13 @@
 !/results/results_run_4/
 !/results/results_run_4/model_state.pkl
 
+# Pretrained model (Run 5)
+!/results/
+!/results/results_run_5/
+!/results/results_run_5/model_state_epoch_500.pkl
+!/results/results_run_5/model_state_epoch_1000.pkl
+!/results/results_run_5/model_state.pkl
+
 # Corynebacterium glutamicum test dataset
 !/data_test/
 !/data_test/Corynebacterium_glutamicum_subnetworks_64/
